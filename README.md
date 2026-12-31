@@ -54,3 +54,15 @@ SauceDemo adalah situs demo publik untuk latihan. Hasil dapat berbeda jika situs
 | Ringkasan laporan | Contoh log |
 |---|---|
 | ![report](docs/images/report.png) | ![log](docs/images/log.png) |
+
+## Versi Cucumber (Gherkin)
+Skenario yang sama (TC01-TC15) juga tersedia dalam format `.feature` di folder `features/`,
+dijalankan lewat `robotframework-gherkin-parser`.
+
+```bash
+robot --parser GherkinParser -d results-feature features
+robot --parser GherkinParser -d results-feature -i smoke features
+```
+
+Struktur: `features/*.feature` (skenario), `features/steps/langkah.resource` (definisi step),
+dan `features/__init__.robot` (buka dan tutup browser).

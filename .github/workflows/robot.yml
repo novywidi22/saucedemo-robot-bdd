@@ -20,12 +20,18 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Run smoke tests
+      - name: Run smoke tests (.robot)
         run: robot -d results -i smoke -v BROWSER:headlesschrome tests
+
+      - name: Run smoke scenarios (.feature)
+        if: always()
+        run: robot --parser GherkinParser -d results-feature -i smoke -v BROWSER:headlesschrome features
 
       - name: Upload reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: robot-reports
-          path: results/
+          path: |
+            results/
+            results-feature/
