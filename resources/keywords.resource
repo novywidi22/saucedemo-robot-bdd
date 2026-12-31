@@ -68,3 +68,30 @@ Badge Keranjang Menunjukkan
 
 Badge Keranjang Tidak Tampil
     Wait Until Page Does Not Contain Element    css:[data-test="shopping-cart-badge"]
+
+Isi
+    [Arguments]    ${id}    ${nilai}
+    Wait Until Element Is Visible    css:[data-test="${id}"]
+    Input Text    css:[data-test="${id}"]    ${nilai}
+
+Pengguna Berada Di Form Checkout
+    Pengguna Sudah Login
+    Pengguna Menambahkan Produk    sauce-labs-backpack    sauce-labs-bike-light
+    Klik    shopping-cart-link
+    Klik    checkout
+
+Pengguna Mengirim Data Checkout
+    [Arguments]    ${depan}    ${belakang}    ${kodepos}
+    Isi     firstName     ${depan}
+    Isi     lastName      ${belakang}
+    Isi     postalCode    ${kodepos}
+    Klik    continue
+
+Ringkasan Harga Sesuai
+    Wait Until Element Contains    css:[data-test="subtotal-label"]    $39.98
+    Element Should Contain    css:[data-test="tax-label"]      $3.20
+    Element Should Contain    css:[data-test="total-label"]    $43.18
+
+Pesanan Berhasil Diselesaikan
+    Klik    finish
+    Wait Until Element Contains    css:[data-test="complete-header"]    Thank you for your order!
