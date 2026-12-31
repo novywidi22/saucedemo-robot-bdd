@@ -39,3 +39,32 @@ Pesan Error Berisi
 
 Pengguna Membuka Halaman Products Langsung
     Go To    ${URL}/inventory.html
+
+Pengguna Sudah Login
+    Pengguna Login Dengan    standard_user    ${PASSWORD}
+    Halaman Products Tampil
+
+Pengguna Mengurutkan Produk
+    [Arguments]    ${opsi}
+    Select From List By Value    css:[data-test="product-sort-container"]    ${opsi}
+
+Elemen Pertama Berisi
+    [Arguments]    ${id}    ${teks}
+    Element Text Should Be    css:[data-test="${id}"]    ${teks}
+
+Pengguna Menambahkan Produk
+    [Arguments]    @{produk}
+    FOR    ${item}    IN    @{produk}
+        Klik    add-to-cart-${item}
+    END
+
+Pengguna Menghapus Produk
+    [Arguments]    ${item}
+    Klik    remove-${item}
+
+Badge Keranjang Menunjukkan
+    [Arguments]    ${jumlah}
+    Element Text Should Be    css:[data-test="shopping-cart-badge"]    ${jumlah}
+
+Badge Keranjang Tidak Tampil
+    Wait Until Page Does Not Contain Element    css:[data-test="shopping-cart-badge"]
