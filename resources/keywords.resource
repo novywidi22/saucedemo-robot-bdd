@@ -27,3 +27,15 @@ Pengguna Login Dengan
 Halaman Products Tampil
     Wait Until Element Is Visible    css:[data-test="inventory-list"]
     Location Should Contain          /inventory.html
+
+Klik
+    [Arguments]    ${id}
+    Wait Until Element Is Visible    css:[data-test="${id}"]
+    Click Element    css:[data-test="${id}"]
+
+Pesan Error Berisi
+    [Arguments]    ${pesan}
+    Wait Until Element Contains    css:[data-test="error"]    ${pesan}
+
+Pengguna Membuka Halaman Products Langsung
+    Go To    ${URL}/inventory.html
