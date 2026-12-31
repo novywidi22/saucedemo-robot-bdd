@@ -28,3 +28,8 @@ Password semua akun: `secret_sauce`. Akun utama: `standard_user`; akun negatif: 
 | TC12 | Di form checkout | Continue dengan First Name kosong | Pesan "First Name is required" | |
 | TC13 | Di form checkout | Continue dengan Last Name kosong | Pesan "Last Name is required" | |
 | TC14 | Di form checkout | Continue dengan Postal Code kosong | Pesan "Postal Code is required" | |
+
+## Logout
+| ID | Given | When | Then | Status |
+|---|---|---|---|---|
+| TC15 | Sudah login | Buka menu lalu klik Logout | Kembali ke halaman login | |

@@ -95,3 +95,8 @@ Ringkasan Harga Sesuai
 Pesanan Berhasil Diselesaikan
     Klik    finish
     Wait Until Element Contains    css:[data-test="complete-header"]    Thank you for your order!
+
+Pengguna Logout
+    Click Button    id:react-burger-menu-btn
+    Wait Until Element Is Visible    id:logout_sidebar_link
+    Click Element    id:logout_sidebar_link

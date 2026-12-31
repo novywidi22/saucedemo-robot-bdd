@@ -39,3 +39,9 @@ TC06 Akses Tanpa Login
     Given Pengguna Berada Di Halaman Login
     When Pengguna Membuka Halaman Products Langsung
     Then Pesan Error Berisi    when you are logged in
+
+TC15 Logout
+    [Tags]    TC15    smoke
+    Given Pengguna Sudah Login
+    When Pengguna Logout
+    Then Pengguna Berada Di Halaman Login
