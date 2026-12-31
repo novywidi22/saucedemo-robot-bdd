@@ -1,0 +1,29 @@
+*** Settings ***
+Library    SeleniumLibrary
+
+*** Variables ***
+${URL}        https://www.saucedemo.com
+${BROWSER}    chrome
+${SPEED}      0s
+${TIMEOUT}    10s
+${PASSWORD}   secret_sauce
+
+*** Keywords ***
+Buka Aplikasi
+    Open Browser    ${URL}    ${BROWSER}    options=add_argument("--incognito")
+    Set Window Size    1366    900
+    Set Selenium Speed      ${SPEED}
+    Set Selenium Timeout    ${TIMEOUT}
+
+Pengguna Berada Di Halaman Login
+    Wait Until Element Is Visible    css:[data-test="login-button"]
+
+Pengguna Login Dengan
+    [Arguments]    ${username}    ${password}
+    Input Text       css:[data-test="username"]    ${username}
+    Input Text       css:[data-test="password"]    ${password}
+    Click Element    css:[data-test="login-button"]
+
+Halaman Products Tampil
+    Wait Until Element Is Visible    css:[data-test="inventory-list"]
+    Location Should Contain          /inventory.html
